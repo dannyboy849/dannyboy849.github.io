@@ -29,6 +29,7 @@
     <a href="#projects">Projects</a>
     <a href="#publications">Publications</a>
     <a href="#contact">Contact</a>
+    <a href="assets/Daniel_Vargas_CV.pdf" target="_blank" rel="noopener">CV</a>
   </nav>
 </header>
 
@@ -40,7 +41,7 @@
     <h1>Daniel Vargas</h1>
     <p class="lede">I build controllers and estimators that let drones and ground robots fly and drive on their own: learning-based model predictive control, state estimation without GPS, and the software that puts them on real hardware.</p>
     <div class="cta">
-      <a class="btn primary" href="assets/Daniel_Vargas_CV.pdf">Resume</a>
+      <a class="btn primary" href="assets/Daniel_Vargas_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
       <a class="btn" href="https://github.com/dannyboy849">GitHub</a>
       <a class="btn" href="https://www.linkedin.com/in/daniel-vargas-slydly/">LinkedIn</a>
       <a class="btn" href="https://orcid.org/0009-0000-2877-847X">ORCID</a>
@@ -56,9 +57,19 @@
     <h2 class="section-title"><span class="mono">01</span> Featured research</h2>
     <article class="feature wide">
       <div class="feature-media">
-        <video src="assets/datum_sitl_landing.mp4" poster="assets/datum_sitl_landing.jpg" autoplay muted loop playsinline
-               aria-label="ArduPilot software-in-the-loop quadplane landing replayed in Gazebo: DATUM lands on the reference while the controller that learns every state flies off the path"></video>
-        <p class="caption small">Quadplane landing against the real ArduPilot flight code (2× speed). Left: DATUM lands on the logged reference. Right: learning every state leaves the path.</p>
+        <div class="duo">
+          <figure>
+            <video src="assets/landing_datum.mp4" poster="assets/landing_datum.jpg" autoplay muted loop playsinline controls
+                   aria-label="DATUM quadplane landing in ArduPilot software-in-the-loop, replayed in Gazebo: the aircraft follows the logged reference"></video>
+            <figcaption class="small"><strong>DATUM</strong>: lands on the logged reference</figcaption>
+          </figure>
+          <figure>
+            <video src="assets/landing_dense.mp4" poster="assets/landing_dense.jpg" autoplay muted loop playsinline controls
+                   aria-label="Dense-residual MPC quadplane landing in ArduPilot software-in-the-loop: the aircraft leaves the reference path"></video>
+            <figcaption class="small"><strong>Learning every state</strong>: leaves the path</figcaption>
+          </figure>
+        </div>
+        <p class="caption small">Quadplane landing against the real ArduPilot flight code, replayed in Gazebo at 2× speed. Pale blue: logged reference.</p>
       </div>
       <div class="feature-body">
         <p class="tag mono">Learning-based MPC · VTOL · real time</p>
@@ -71,7 +82,7 @@
         </ul>
         <p class="small">Learning every state was the least reliable controller on all three platforms. Closed-loop results are in simulation, against a plant identified from a second real flight and in real-time software-in-the-loop. Journal manuscript under review.</p>
         <div class="links">
-          <a href="https://github.com/dannyboy849/DATUM_Project.git">Code Available Here</a>
+          <a href="https://github.com/dannyboy849/DATUM_Repo">Code Available Here</a>
         </div>
       </div>
     </article>
@@ -116,7 +127,7 @@
     <h2 class="section-title"><span class="mono">03</span> Projects</h2>
     <div class="grid">
       <article class="card">
-        <img src="assets/flight_stack.jpg" alt="DATUM flight stack: ROS 2, PX4 and Jetson Orin Nano" onerror="placeholder(this)">
+        <img src="assets/CNO_VTOL.png" alt="DATUM flight stack: ROS 2, PX4 and Jetson Orin Nano" onerror="placeholder(this)">
         <p class="tag mono">ROS 2 · PX4 · embedded</p>
         <h3>DATUM flight stack</h3>
         <p>ROS 2 software that runs the learned MPC on a Jetson Orin Nano and commands a PX4 quadrotor in offboard mode, with a system-identification flight program. Tested in simulation; hangar flights next.</p>
@@ -128,7 +139,7 @@
         <p>A preflight tool for medical-delivery drones that flies the planned route about 80 times in ArduPilot simulation with the forecast winds, reports the chance of failure and the battery left at landing, and suggests the next safe departure window.</p>
       </article>
       <article class="card">
-        <img class="fit" src="assets/hub_count.jpg" alt="Network performance against the number of hubs" onerror="placeholder(this)">
+        <img class="fit" src="assets/hub_map.png" alt="Optimized hub sites (stars) serving rural clinics and hospitals, with existing hubs and restricted areas" onerror="placeholder(this)">
         <p class="tag mono">Optimization · MILP · rural health</p>
         <h3>Drone hubs for rural medical delivery</h3>
         <p>Hub placement for clinics across the Choctaw Nation service area, scoring every route on energy, weather, airspace and flight risk, and showing where adding another hub stops paying off.</p>

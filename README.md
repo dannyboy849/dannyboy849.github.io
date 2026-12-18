@@ -31,8 +31,8 @@ Until a file exists, the page shows a labelled striped placeholder, so it looks 
 
 | File | What | Notes |
 |---|---|---|
-| `datum_sitl_landing.mp4`, `.jpg` | DATUM vs. dense MPC, ArduPilot SITL landing in Gazebo | added 2026-12-17 (from `DATUM/outputs/videos`, side by side, 2× speed) |
-| `hub_count.jpg`, `px4_landing.png` | hub-placement and PX4 cards | added 2026-12-17 |
+| `landing_datum.mp4`, `landing_dense.mp4` (+ `.jpg` posters) | DATUM vs. dense MPC, ArduPilot SITL landing in Gazebo, 2× speed | added 2026-12-17 (from `DATUM/outputs/videos`) |
+| `hub_map.png`, `px4_landing.png`, `mcity.jpg` | hub-placement, PX4 and M-City cards (M-City GPS EXIF removed) | added 2026-12-17 |
 | `flight_stack.jpg` | DATUM flight stack card | a photo of the quadrotor or Jetson in the hangar |
 | `arcpro.jpg` | **your robot**: the hardware spotlight | the most important photo; a clean shot on a plain background |
 | `fleet.jpg` | the 5-drone fleet | even a bench photo works |
