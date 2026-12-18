@@ -1,6 +1,8 @@
 # Portfolio site
 
-A static single-page site (`index.html` + `style.css`) with no build step. It follows the system's light or dark theme.
+This serves as my public portfolio with my current and previous work, goals, experience, and skillsuit. 
+
+<!-- A static single-page site (`index.html` + `style.css`) with no build step. It follows the system's light or dark theme.
 
 ## Preview locally
 
@@ -48,4 +50,4 @@ Even better than photos: short looping GIFs or MP4s (a SITL flight, the robot dr
 - **ARCPro specs** (`index.html`, the hardware section): replace the `[...]` fields with your role, compute, sensors and software.
 - **Sensors paper:** add the year.
 - **DATUM:** when the code is public (from the clean public repo, see `DATUM/notes/PUBLIC_RELEASE.md`), point "Code (coming soon)" at it, and add arXiv and paper links once they exist.
-- **Keep the numbers in sync with the paper.** Don't publish results that aren't in a submitted or public manuscript.
+- **Keep the numbers in sync with the paper.** Don't publish results that aren't in a submitted or public manuscript. -->
