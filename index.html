@@ -36,7 +36,7 @@
 
   <!-- hero -->
   <section class="hero">
-    <p class="eyebrow mono">Ph.D. Candidate · Mechanical Engineering (Controls) · University of Oklahoma</p>
+    <p class="eyebrow mono">Ph.D. Student · Mechanical Engineering (Controls) · University of Oklahoma</p>
     <h1>Daniel Vargas</h1>
     <p class="lede">I build controllers and estimators that let drones and ground robots fly and drive on their own: learning-based model predictive control, state estimation without GPS, and the software that puts them on real hardware.</p>
     <div class="cta">
@@ -47,31 +47,31 @@
     </div>
     <ul class="chips">
       <li>MPC / NMPC</li><li>Learning-based control</li><li>State estimation</li><li>SLAM</li>
-      <li>UAV / VTOL</li><li>ROS 2</li><li>ArduPilot SITL</li><li>PyTorch</li>
+      <li>UAV / VTOL</li><li>ROS 2</li><li>PX4 / ArduPilot</li><li>PyTorch</li>
     </ul>
   </section>
 
   <!-- featured research -->
   <section id="research">
     <h2 class="section-title"><span class="mono">01</span> Featured research</h2>
-    <article class="feature">
+    <article class="feature wide">
       <div class="feature-media">
-        <video src="assets/datum_landing.mp4" poster="assets/datum_landing.jpg" autoplay muted loop playsinline
-               aria-label="Closed-loop VTOL landing on an unseen flight: DATUM stays on the descent while the dense neural MPC drifts away"></video>
-        <p class="caption small">Landing on a flight the models never saw: DATUM (blue) holds the descent; learning every state (purple) drifts away.</p>
+        <video src="assets/datum_sitl_landing.mp4" poster="assets/datum_sitl_landing.jpg" autoplay muted loop playsinline
+               aria-label="ArduPilot software-in-the-loop quadplane landing replayed in Gazebo: DATUM lands on the reference while the controller that learns every state flies off the path"></video>
+        <p class="caption small">Quadplane landing against the real ArduPilot flight code (2× speed). Left: DATUM lands on the logged reference. Right: learning every state leaves the path.</p>
       </div>
       <div class="feature-body">
         <p class="tag mono">Learning-based MPC · VTOL · real time</p>
         <h3>DATUM: Learning Only What Matters</h3>
-        <p>A predictive controller for a 21.5-kg lift-plus-cruise VTOL that adds a neural-network correction only to the states where a held-out test shows learning helps, identified entirely from autopilot flight logs.</p>
+        <p>A predictive controller that adds a neural-network correction only to the states where a held-out test shows learning helps, identified entirely from autopilot flight logs of a 21.5-kg lift-plus-cruise VTOL. It decides automatically what to learn, so the controller stays competitive with classical MPC while avoiding the failures of learning everything.</p>
         <ul class="stats">
-          <li><strong>10×</strong><span>faster than the exact solve: 30 ms vs. 300 ms per step</span></li>
-          <li><strong>Best</strong><span>error in every wind scenario, on a flight the models never saw</span></li>
-          <li><strong>2–5×</strong><span>less run-to-run variation than learning every state</span></li>
+          <li><strong>3</strong><span>platforms, one pipeline: real VTOL flight logs, ArduPilot quadplane, PX4 quadrotor</span></li>
+          <li><strong>8×</strong><span>worse prediction avoided: the test rejects corrections that would raise the 1-s error up to eightfold</span></li>
+          <li><strong>10×</strong><span>faster than the full nonlinear solve: about 30 ms per 100-ms step, also on a Jetson Orin Nano</span></li>
         </ul>
-        <p class="small">Validated across flights and against ArduPilot software-in-the-loop simulation with the real autopilot code. Manuscript in preparation.</p>
+        <p class="small">Learning every state was the least reliable controller on all three platforms. Closed-loop results are in simulation, against a plant identified from a second real flight and in real-time software-in-the-loop. Journal manuscript under review.</p>
         <div class="links">
-          <a href="https://github.com/dannyboy849">Code (coming soon)</a>
+          <a href="https://github.com/dannyboy849/DATUM_Project.git">Code Available Here</a>
         </div>
       </div>
     </article>
@@ -84,6 +84,7 @@
         <p class="tag mono">Dissertation · multi-robot · GPS-denied</p>
         <h3>Drone teams without GNSS</h3>
         <p>Estimation and predictive control for a team of drones that share decentralized state estimates with calibrated uncertainty, so they keep flying when GPS is unavailable. Built on learned dynamics models and validated on a five-drone fleet with ZED 2i stereo cameras and Jetson Orin Nano computers.</p>
+        <p>Next: estimators that use learned dynamics and are tested for honest uncertainty, flown first in an indoor drone hangar without GPS.</p>
         <p class="small">In progress · demonstration application: outdoor search and rescue.</p>
       </div>
     </article>
@@ -115,10 +116,22 @@
     <h2 class="section-title"><span class="mono">03</span> Projects</h2>
     <div class="grid">
       <article class="card">
-        <img src="assets/cara.jpg" alt="CARA mission planning" onerror="placeholder(this)">
-        <p class="tag mono">UAV · planning · optimization</p>
-        <h3>CARA: risk-aware UAV mission planning</h3>
-        <p>ROS 2 / ArduPilot stack for medical-delivery drones: weather-aware routing, energy-aware trajectories, real-time replanning, and MILP hub placement for the delivery network.</p>
+        <img src="assets/flight_stack.jpg" alt="DATUM flight stack: ROS 2, PX4 and Jetson Orin Nano" onerror="placeholder(this)">
+        <p class="tag mono">ROS 2 · PX4 · embedded</p>
+        <h3>DATUM flight stack</h3>
+        <p>ROS 2 software that runs the learned MPC on a Jetson Orin Nano and commands a PX4 quadrotor in offboard mode, with a system-identification flight program. Tested in simulation; hangar flights next.</p>
+      </article>
+      <article class="card">
+        <img class="fit" src="assets/cara.jpg" alt="CARA departure scan: forecast wind by departure time, fail, warn and pass" onerror="placeholder(this)">
+        <p class="tag mono">UAV · risk · weather</p>
+        <h3>CARA: forecast-based go / no-go</h3>
+        <p>A preflight tool for medical-delivery drones that flies the planned route about 80 times in ArduPilot simulation with the forecast winds, reports the chance of failure and the battery left at landing, and suggests the next safe departure window.</p>
+      </article>
+      <article class="card">
+        <img class="fit" src="assets/hub_count.jpg" alt="Network performance against the number of hubs" onerror="placeholder(this)">
+        <p class="tag mono">Optimization · MILP · rural health</p>
+        <h3>Drone hubs for rural medical delivery</h3>
+        <p>Hub placement for clinics across the Choctaw Nation service area, scoring every route on energy, weather, airspace and flight risk, and showing where adding another hub stops paying off.</p>
       </article>
       <article class="card">
         <img src="assets/francis.png" alt="UGV navigating a construction site" onerror="placeholder(this)">
@@ -133,6 +146,12 @@
         <p>A drone that finds and follows gas plumes: CNN-based plume segmentation feeding a nonlinear MPC pursuit controller.</p>
       </article>
       <article class="card">
+        <img class="fit" src="assets/px4_landing.png" alt="PX4 quadrotor landing in software-in-the-loop simulation" onerror="placeholder(this)">
+        <p class="tag mono">Simulation · tooling</p>
+        <h3>ArduPilot and PX4 SITL test benches</h3>
+        <p>Real-time software-in-the-loop harnesses that fly learned controllers against the unmodified ArduPilot and PX4 flight code, with scripted pilots for system-identification flights and wind injected in Gazebo.</p>
+      </article>
+      <article class="card">
         <img src="assets/mcity.jpg" alt="AirOU M-City autonomous vehicle testbed" onerror="placeholder(this)">
         <p class="tag mono">Autonomous vehicles · V2I · team lead</p>
         <h3>AirOU M-City testbed</h3>
@@ -143,12 +162,6 @@
         <p class="tag mono">Vehicle dynamics · control</p>
         <h3>Data-driven steering control</h3>
         <p>Steering-dynamics modeling and steering-angle tracking control, tested on a drive-by-wire 2025 Nissan Leaf (MDPI Sensors).</p>
-      </article>
-      <article class="card">
-        <img src="assets/sitl.png" alt="ArduPilot software-in-the-loop simulation" onerror="placeholder(this)">
-        <p class="tag mono">Simulation · tooling</p>
-        <h3>ArduPilot SITL test bench</h3>
-        <p>A real-time software-in-the-loop harness that flies learned controllers against the unmodified ArduPilot flight code, with a scripted pilot for system-identification flights.</p>
       </article>
     </div>
   </section>
@@ -172,7 +185,7 @@
       <div><h4>Control &amp; Optimization</h4><p>MPC/NMPC (real-time), learning-based control, LQR, trajectory optimization, QP/NLP/MILP, system identification</p></div>
       <div><h4>Estimation &amp; Perception</h4><p>EKF/UKF, sensor fusion, SLAM/V-SLAM, LiDAR odometry, computer vision, object tracking</p></div>
       <div><h4>Machine Learning</h4><p>PyTorch, scikit-learn, neural-network and Gaussian-process dynamics models, CNNs, Optuna</p></div>
-      <div><h4>Robotics Software</h4><p>ROS 2, ArduPilot/PX4, MAVLink, SITL, Gazebo, CasADi/IPOPT, OpenCV; Python, C/C++, MATLAB, Docker, Git</p></div>
+      <div><h4>Robotics Software</h4><p>ROS 2, ArduPilot/PX4 (offboard), MAVLink, SITL, Gazebo, Jetson, CasADi/IPOPT, OpenCV; Python, C/C++, MATLAB, Docker, Git</p></div>
     </div>
   </section>
 

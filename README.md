@@ -31,10 +31,13 @@ Until a file exists, the page shows a labelled striped placeholder, so it looks 
 
 | File | What | Notes |
 |---|---|---|
-| `datum_tracking.png` | DATUM 3-D trajectories | already added (from the paper figures) |
+| `datum_sitl_landing.mp4`, `.jpg` | DATUM vs. dense MPC, ArduPilot SITL landing in Gazebo | added 2026-12-17 (from `DATUM/outputs/videos`, side by side, 2× speed) |
+| `hub_count.jpg`, `px4_landing.png` | hub-placement and PX4 cards | added 2026-12-17 |
+| `flight_stack.jpg` | DATUM flight stack card | a photo of the quadrotor or Jetson in the hangar |
 | `arcpro.jpg` | **your robot**: the hardware spotlight | the most important photo; a clean shot on a plain background |
 | `fleet.jpg` | the 5-drone fleet | even a bench photo works |
-| `cara.jpg`, `ugv.jpg`, `methane.jpg`, `mcity.jpg`, `leaf.jpg`, `sitl.png` | project cards | screenshots, photos or plots |
+| `cara.jpg` | CARA card | added 2026-12-17: departure scan from `cara_ws/CARA/outputs/preflight` |
+| `mcity.jpg` | M-City card | an M-City photo |
 | `Daniel_Vargas_CV.pdf` | the resume button | export your latest resume |
 
 Even better than photos: short looping GIFs or MP4s (a SITL flight, the robot driving). Swap an `<img>` for `<video autoplay muted loop playsinline src="assets/x.mp4">`.
