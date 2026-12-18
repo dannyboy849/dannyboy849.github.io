@@ -2,6 +2,8 @@
 
 This serves as my public portfolio with my current and previous work, goals, experience, and skillsuit. 
 
+My portfolio is availabe at: https://dannyboy849.github.io
+
 <!-- A static single-page site (`index.html` + `style.css`) with no build step. It follows the system's light or dark theme.
 
 ## Preview locally
